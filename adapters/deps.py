@@ -4,7 +4,6 @@ from fastapi import Depends, Request
 
 from adapters.uow import UnitOfWork
 from adapters.images_http_client import ImageHttpClient
-from adapters.query_service import CatalogQueryService
 from adapters.redis import RedisService
 from db.mapper import registry
 

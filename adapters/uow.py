@@ -2,8 +2,8 @@ import logging
 from contextlib import asynccontextmanager
 
 from adapters.db_provider import DbProvider
-from adapters.db import GenericRepository
-from adapters.query_service import CatalogQueryService
+from adapters.repo.catalog import CatalogQueryService
+from adapters.repo.generic import GenericRepository
 
 log = logging.getLogger(__name__)
 

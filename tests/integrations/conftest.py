@@ -9,7 +9,7 @@ from adapters.uow import UnitOfWork
 from db.mapper import registry
 from adapters.db_provider import DbProvider
 from adapters.images import CollectionImagesManager, ProductImagesManager
-from adapters.query_service import CatalogQueryService
+from adapters.repo.catalog import CatalogQueryService
 from adapters.redis import RedisService, RedisProvider
 from core import conf
 from domain import *
