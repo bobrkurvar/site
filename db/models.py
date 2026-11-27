@@ -1,6 +1,13 @@
 from decimal import Decimal
 
-from sqlalchemy import ForeignKey, ForeignKeyConstraint, UniqueConstraint
+from sqlalchemy import (
+    ForeignKey,
+    ForeignKeyConstraint,
+    Index,
+    UniqueConstraint,
+    func,
+    literal_column,
+)
 from sqlalchemy.ext.associationproxy import AssociationProxy, association_proxy
 from sqlalchemy.ext.asyncio import AsyncAttrs
 from sqlalchemy.orm import DeclarativeBase, Mapped, mapped_column, relationship
@@ -53,6 +60,17 @@ class Tile(Base):
             ["color_name", "feature_name"],
             ["tile_colors.color_name", "tile_colors.feature_name"],
         ),
+        Index(
+            "idx_tiles_name_fts",
+            func.to_tsvector(literal_column("'russian'"), name),
+            postgresql_using="gin",
+        ),
+        Index(
+            "idx_tiles_name_trgm",
+            "name",
+            postgresql_using="gin",
+            postgresql_ops={"name": "gin_trgm_ops"},
+        ),
     )
 
 
@@ -73,6 +91,20 @@ class Category(Base):
         back_populates="categories",
         secondary=lambda: CollectionCategory.__table__,
         passive_deletes=True,
+    )
+
+    __table_args__ = (
+        Index(
+            "idx_categories_name_fts",
+            func.to_tsvector(literal_column("'russian'"), name),
+            postgresql_using="gin",
+        ),
+        Index(
+            "idx_categories_name_trgm",
+            "name",
+            postgresql_using="gin",
+            postgresql_ops={"name": "gin_trgm_ops"},
+        ),
     )
 
 
@@ -107,6 +139,20 @@ class Collection(Base):
     #     "category_id",
     #     creator=lambda cat_id: CollectionCategory(category_id=cat_id),
     # )
+
+    __table_args__ = (
+        Index(
+            "idx_collections_name_fts",
+            func.to_tsvector(literal_column("'russian'"), name),
+            postgresql_using="gin",
+        ),
+        Index(
+            "idx_collections_name_trgm",
+            "name",
+            postgresql_using="gin",
+            postgresql_ops={"name": "gin_trgm_ops"},
+        ),
+    )
 
 
 class CollectionCategory(Base):
