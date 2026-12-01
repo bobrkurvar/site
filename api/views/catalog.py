@@ -20,7 +20,7 @@ async def get_tile_page(request: Request, article: int, uow: UowDep):
     async with uow:
         tile = await uow.db.read_one(
             Tile,
-            loaded=["images", "size", "box"],
+            loaded=["images", "size", "box", "category"],
             id=article,
             with_raise=True
         )

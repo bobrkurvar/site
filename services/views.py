@@ -51,7 +51,7 @@ async def fetch_items(db, limit:int, offset: int, category_id: int, **filters):
 
     items = await db.read(
         Tile,
-        loaded=["images", "size", "box"],
+        loaded=["images", "size", "box", "category"],
         category_id=category_id,
         limit=limit,
         offset=offset,
