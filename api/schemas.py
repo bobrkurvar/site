@@ -5,6 +5,9 @@ from domain import Collection, Tile
 from adapters.images import CollectionImagesManager, ProductImagesManager
 from dataclasses import dataclass
 from functools import cached_property
+from services.dto import CategorySearchResultDTO
+from slugify import slugify
+from typing import Any
 
 class CreateTile(BaseModel):
     model_config = ConfigDict(str_strip_whitespace=True)
@@ -61,7 +64,7 @@ class UpdateTile(BaseModel):
         return v
 
     def custom_dump(self) -> dict:
-        result = {"article": self.article}
+        result: dict[str, Any] = {"article": self.article}
         if self.name is not None:
             result["name"] = self.name
         if self.producer_name is not None:
@@ -119,31 +122,6 @@ class ProductDetailsOut:
         return getattr(self.tile, name)
 
 
-# @dataclass
-# class ProductDetailsOut:
-#     tile: Tile
-#
-#
-#     @property
-#     def image_url(self) -> str | None:
-#         path = self.tile.main_image_path
-#         if not path:
-#             return None
-#
-#         return "/" + ProductImagesManager().get_product_details_image_path(path)
-#
-#     @property
-#     def fallback_url(self) -> str | None:
-#         path = self.tile.main_image_path
-#         if not path:
-#             return None
-#
-#         return "/" + path
-#
-#     def __getattr__(self, name):
-#         return getattr(self.tile, name)
-
-
 @dataclass
 class ProductCatalogOut:
     tile: Tile
@@ -190,3 +168,46 @@ class CollectionCatalogOut:
 
     def __getattr__(self, name):
         return getattr(self.collection, name)
+
+
+@dataclass(frozen=True)
+class SearchItemOut:
+    id: int
+    name: str
+    url: str
+
+
+@dataclass
+class SearchSuggestionOut:
+    category: SearchItemOut
+    collections: list[SearchItemOut]
+    tiles: list[SearchItemOut]
+
+    @classmethod
+    def from_dto(cls, dto: CategorySearchResultDTO):
+        category = dto.category
+        path = f"/catalog/{slugify(category.name)}/{category.id}"
+
+        return cls(
+            category=SearchItemOut(
+                category.id,
+                category.name,
+                f"{path}/products",
+            ),
+            collections=[
+                SearchItemOut(
+                    c.id,
+                    c.name,
+                    f"{path}/{slugify(c.name)}/{c.id}",
+                )
+                for c in dto.collections
+            ],
+            tiles=[
+                SearchItemOut(
+                    t.id,
+                    t.name,
+                    f"/catalog/products/{t.id}",
+                )
+                for t in dto.tiles
+            ],
+        )

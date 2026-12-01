@@ -41,6 +41,7 @@ COPY adapters/db_provider.py adapters/db_provider.py
 COPY domain domain
 COPY db db
 COPY services services
+COPY contracts ./contracts
 COPY scripts/add_admins.py ./add_admins.py
 CMD ["python", "-m", "add_admins"]
 

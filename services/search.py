@@ -1,4 +1,4 @@
-from .read_models import CategorySearchDTO, CategorySearchResultDTO
+from .dto import CategorySearchDTO, CategorySearchResultDTO
 
 
 async def search_catalog(

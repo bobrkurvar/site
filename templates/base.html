@@ -32,6 +32,50 @@
         </div>
     </div>
 
+    <div class="catalog-search" role="search" aria-label="Поиск по каталогу">
+        <input
+            class="catalog-search-input"
+            type="search"
+            name="q"
+            aria-label="Поиск по каталогу"
+            aria-controls="catalog-search-suggestions"
+            placeholder="Найти категорию, коллекцию или товар"
+            autocomplete="off"
+        >
+        <div class="catalog-search-suggestions" id="catalog-search-suggestions" hidden>
+            <ul class="catalog-search-results" aria-label="Поисковые подсказки"></ul>
+            <p class="catalog-search-status" role="status" hidden></p>
+            <a class="catalog-search-all" hidden>Все результаты</a>
+        </div>
+
+        <template id="catalog-search-category-template">
+            <li class="catalog-search-category">
+                <a class="catalog-search-link">
+                    <span class="catalog-search-name"></span>
+                    <span class="catalog-search-type">Категория</span>
+                </a>
+                <ul class="catalog-search-collections" aria-label="Коллекции"></ul>
+                <ul class="catalog-search-tiles" aria-label="Товары"></ul>
+            </li>
+        </template>
+        <template id="catalog-search-collection-template">
+            <li>
+                <a class="catalog-search-link">
+                    <span class="catalog-search-name"></span>
+                    <span class="catalog-search-type">Коллекция</span>
+                </a>
+            </li>
+        </template>
+        <template id="catalog-search-tile-template">
+            <li>
+                <a class="catalog-search-link">
+                    <span class="catalog-search-name"></span>
+                    <span class="catalog-search-type">Товар</span>
+                </a>
+            </li>
+        </template>
+    </div>
+
     <!-- Нижняя часть — вкладки -->
     <nav class="header-menu">
         <a href="/" class="menu-link {% if request.url.path == '/' %}active{% endif %}">Главная</a>
@@ -68,6 +112,7 @@
 {% endblock %}
 
 <script src="/static/js/base.js"></script>
+<script type="module" src="/static/js/search.js"></script>
 
 </body>
 </html>

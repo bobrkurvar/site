@@ -2,7 +2,7 @@ from sqlalchemy import func, literal_column, or_, select
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from db.models import Category, Collection, CollectionCategory, Tile
-from services.read_models import CategorySearchDTO, CollectionSearchDTO, TileSearchDTO
+from services.dto import CategorySearchDTO, CollectionSearchDTO, TileSearchDTO
 
 
 class SearchQueryService:

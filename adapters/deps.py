@@ -1,6 +1,7 @@
 from typing import Annotated
 
 from fastapi import Depends, Request
+from fastapi.requests import HTTPConnection
 
 from adapters.uow import UnitOfWork
 from adapters.images_http_client import ImageHttpClient
@@ -22,7 +23,7 @@ def get_image_api(request: Request) -> ImageHttpClient:
     return client
 
 
-def get_uow(request: Request):
+def get_uow(request: HTTPConnection):
     db_provider = request.app.state.db_provider
     if db_provider is None:
         raise RuntimeError("db connection is not initialized")
