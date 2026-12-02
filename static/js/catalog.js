@@ -16,15 +16,13 @@ if (filtersForm) {
     });
 }
 
-document.querySelectorAll("img[data-fallback]").forEach((image) => {
-    image.addEventListener("error", () => {
-        const fallback = image.dataset.fallback;
+document.addEventListener("error", (event) => {
+    const image = event.target;
+    if (!(image instanceof HTMLImageElement)) return;
 
-        if (!fallback) {
-            return;
-        }
+    const fallback = image.dataset.fallback;
+    if (!fallback) return;
 
-        image.removeAttribute("data-fallback");
-        image.src = fallback;
-    });
-});
+    image.removeAttribute("data-fallback");
+    image.src = fallback;
+}, true);

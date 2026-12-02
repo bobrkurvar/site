@@ -26,6 +26,52 @@
             </a>
         </div>
 
+        <form class="catalog-search" role="search" aria-label="Поиск по каталогу" method="get" action="{{ url_for('catalog_search').path }}">
+            <input
+                class="catalog-search-input"
+                type="search"
+                name="q"
+                value="{{ search_query | default('') }}"
+                aria-label="Поиск по каталогу"
+                aria-controls="catalog-search-suggestions"
+                placeholder="Найти категорию, коллекцию или товар"
+                autocomplete="off"
+            >
+            <button type="submit" class="catalog-search-submit" aria-label="Найти"{% if not (search_query | default('') | trim) %} hidden{% endif %}></button>
+            <div class="catalog-search-suggestions" id="catalog-search-suggestions" hidden>
+                <ul class="catalog-search-results" aria-label="Поисковые подсказки"></ul>
+                <p class="catalog-search-status" role="status" hidden></p>
+                <button type="submit" class="catalog-search-all">Все результаты</button>
+            </div>
+
+            <template id="catalog-search-category-template">
+                <li class="catalog-search-category">
+                    <a class="catalog-search-link">
+                        <span class="catalog-search-name"></span>
+                        <span class="catalog-search-type">Категория</span>
+                    </a>
+                    <ul class="catalog-search-collections" aria-label="Коллекции"></ul>
+                    <ul class="catalog-search-tiles" aria-label="Товары"></ul>
+                </li>
+            </template>
+            <template id="catalog-search-collection-template">
+                <li>
+                    <a class="catalog-search-link">
+                        <span class="catalog-search-name"></span>
+                        <span class="catalog-search-type">Коллекция</span>
+                    </a>
+                </li>
+            </template>
+            <template id="catalog-search-tile-template">
+                <li>
+                    <a class="catalog-search-link">
+                        <span class="catalog-search-name"></span>
+                        <span class="catalog-search-type">Товар</span>
+                    </a>
+                </li>
+            </template>
+        </form>
+
         <div class="header-right">
             <span class="contact-item link-style">📞 +7 (900) 952-28-08</span>
             <span class="contact-item link-style">✉ keramovibor_elena@mail.ru</span>
@@ -68,6 +114,7 @@
 {% endblock %}
 
 <script src="/static/js/base.js"></script>
+<script type="module" src="/static/js/search.js"></script>
 
 </body>
 </html>

@@ -1,0 +1,22 @@
+{% if kind == 'collections' %}
+    {% set category_path = category.slug ~ '/' ~ category.id %}
+    <div class="collection-grid" data-search-grid>
+        {% for col in cards %}
+            {% include "partials/collection_card.html" %}
+        {% endfor %}
+    </div>
+{% else %}
+    <div class="tile-grid" data-search-grid>
+        {% for tile in cards %}
+            {% include "partials/tile_card.html" %}
+        {% endfor %}
+    </div>
+{% endif %}
+{% if next_offset is not none %}
+    {% set cards_url = url_for('catalog_search_cards').include_query_params(q=query, category_id=category.id, kind=kind, offset=next_offset) %}
+    <button
+        type="button"
+        class="page-btn catalog-search-more"
+        data-search-more="{{ cards_url.path }}?{{ cards_url.query }}"
+    >Показать ещё</button>
+{% endif %}

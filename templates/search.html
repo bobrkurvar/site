@@ -1,0 +1,47 @@
+{% extends "base.html" %}
+
+{% block title %}Поиск по каталогу — Керамовыбор{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="/static/css/v4catalog.css">
+{% endblock %}
+
+{% block content %}
+<section class="catalog-panel catalog-search-page">
+    {% if error %}
+        <h1 class="catalog-search-title">Поиск по каталогу</h1>
+        <p class="catalog-search-message">{{ error }}</p>
+    {% else %}
+        <h1 class="catalog-search-title">
+            Результаты поиска <span class="catalog-search-query">«{{ query }}»</span>
+        </h1>
+        {% for group in groups %}
+            {% set category = group.category %}
+            <section class="catalog-search-group">
+                <h2 class="catalog-search-group-title"><a href="{{ url_for('get_catalog_tiles_page', category_slug=category.slug, category_id=category.id).path }}">{{ category.name }}</a></h2>
+                {% for kind, title, page in [
+                    ('collections', 'Коллекции', group.collections),
+                    ('tiles', 'Товары', group.tiles)
+                ] %}
+                    {% if page.cards %}
+                        <section class="catalog-search-card-list" data-search-list>
+                            <h3 class="catalog-search-list-title">{{ title }}</h3>
+                            {% with cards=page.cards, next_offset=page.next_offset %}
+                                {% include "partials/search_cards.html" %}
+                            {% endwith %}
+                            <p data-search-error role="status" hidden></p>
+                        </section>
+                    {% endif %}
+                {% endfor %}
+            </section>
+        {% else %}
+            <p class="catalog-search-message">По вашему запросу ничего не найдено.</p>
+        {% endfor %}
+    {% endif %}
+</section>
+{% endblock %}
+
+{% block extra_js %}
+<script src="/static/js/catalog.js"></script>
+<script type="module" src="/static/js/search_results.js"></script>
+{% endblock %}

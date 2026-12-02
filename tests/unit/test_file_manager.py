@@ -44,7 +44,7 @@ async def test_save_file_collection_catalog_path(collections_env):
     root = env.file_manager._root
     file_name, img, layer = "abcdef123456.jpg", b"aaa", COLLECTIONS
     await env.file_manager.save_by_layer(file_name, img, layer)
-    expected_path = Path(f"{root}/collections/catalog/{file_name}").as_posix()
+    expected_path = Path(f"{root}/collections/catalog/abcdef123456.webp").as_posix()
     assert expected_path in env.fs
 
 
@@ -83,7 +83,7 @@ async def test_save_file_product_catalog_path(products_env):
     root = env.file_manager._root
     file_name, img, layer = "abcdef123456.jpg", b"aaa", PRODUCTS
     await env.file_manager.save_by_layer(file_name, img, layer)
-    expected_path = Path(f"{root}/products/catalog/{file_name}").as_posix()
+    expected_path = Path(f"{root}/products/catalog/abcdef123456.webp").as_posix()
     assert expected_path in env.fs
 
 
@@ -93,5 +93,5 @@ async def test_save_file_product_details_path(products_env):
     root = env.file_manager._root
     file_name, img, layer = "abcdef123456.jpg", b"aaa", DETAILS
     await env.file_manager.save_by_layer(file_name, img, layer)
-    expected_path = Path(f"{root}/products/details/{file_name}").as_posix()
+    expected_path = Path(f"{root}/products/details/abcdef123456.webp").as_posix()
     assert expected_path in env.fs

@@ -53,16 +53,19 @@ async def test_expected_file_paths_exists_after_success_created(products_env, ti
         env.file_manager,
         env.uow,
     )
-    paths_funcs = (
-        env.file_manager.base_product_path,
-        product_catalog_path(env.file_manager),
-        product_details_path(env.file_manager),
-    )
+    catalog_path = product_catalog_path(env.file_manager)
+    details_path = product_details_path(env.file_manager)
     assert len(env.fs) == 9
     for img in record.images:
         file_name = Path(img.image_path).name
-        for func in paths_funcs:
-            expected_path = Path(func(file_name)).as_posix()
+        thumbnail_name = Path(file_name).with_suffix(".webp").name
+        image_paths = (
+            env.file_manager.base_product_path(file_name),
+            catalog_path(thumbnail_name),
+            details_path(thumbnail_name),
+        )
+        for path in image_paths:
+            expected_path = Path(path).as_posix()
             assert (
                 expected_path in env.fs
             ), f"Файл не найден по ожидаемому пути: {expected_path}"
