@@ -10,17 +10,30 @@ html, body {
 .catalog-search {
     position: relative;
     z-index: 1000;
-    width: calc(100% - 30px);
+    flex: 1;
+    min-width: 0;
     max-width: 640px;
-    margin: 0 auto 12px;
+    margin: 0 16px;
     color: #5d4037;
+}
+
+@media (max-width: 768px) {
+    .header-top {
+        flex-wrap: wrap;
+    }
+
+    .catalog-search {
+        order: 1;
+        flex-basis: 100%;
+        margin: 0 auto;
+    }
 }
 
 .catalog-search-input {
     box-sizing: border-box;
     width: 100%;
     min-height: 44px;
-    padding: 8px 12px;
+    padding: 8px 48px 8px 12px;
     border: 1px solid #bcaaa4;
     border-radius: 6px;
     background: #fff;
@@ -36,6 +49,43 @@ html, body {
     border-radius: 6px;
     background: #fff;
     box-shadow: 0 3px 12px rgba(93, 64, 55, 0.2);
+}
+
+.catalog-search-submit {
+    position: absolute;
+    inset: 0 0 auto auto;
+    width: 44px;
+    height: 44px;
+    border: 0;
+    border-radius: 6px;
+    background: transparent;
+    color: inherit;
+    cursor: pointer;
+}
+
+.catalog-search-submit::before,
+.catalog-search-submit::after {
+    content: "";
+    position: absolute;
+}
+
+.catalog-search-submit::before {
+    top: 13px;
+    left: 13px;
+    width: 12px;
+    height: 12px;
+    border: 2px solid currentColor;
+    border-radius: 50%;
+}
+
+.catalog-search-submit::after {
+    top: 26px;
+    left: 26px;
+    width: 8px;
+    height: 2px;
+    background: currentColor;
+    transform: rotate(45deg);
+    transform-origin: left center;
 }
 
 .catalog-search-suggestions ul {
@@ -106,21 +156,28 @@ html, body {
     color: inherit;
 }
 
-.catalog-search-all:not([hidden]) {
+.catalog-search-all {
     display: block;
+    width: 100%;
     padding: 10px 12px;
+    border: 0;
     border-top: 1px solid #bcaaa4;
+    background: transparent;
     color: inherit;
+    font: inherit;
     font-weight: 600;
-    text-decoration: none;
+    text-align: left;
+    cursor: pointer;
 }
 
-.catalog-search a[href]:hover {
+.catalog-search a[href]:hover,
+.catalog-search button:hover {
     background: rgba(141, 110, 99, 0.15);
 }
 
 .catalog-search input:focus-visible,
-.catalog-search a:focus-visible {
+.catalog-search a:focus-visible,
+.catalog-search button:focus-visible {
     outline: 2px solid #795548;
     outline-offset: -2px;
 }

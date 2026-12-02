@@ -1,0 +1,20 @@
+<a href="/catalog/{{ category_path }}/{{ col.slug }}/{{ col.id }}" class="collection-item-link">
+    <div class="collection-item">
+        <div class="tile-image-container">
+            {% if col.image_url %}
+                <img
+                    src="{{ col.image_url }}"
+                    data-fallback="{{ col.fallback_url }}"
+                    alt="{{ col.name }}"
+                    class="tile-image"
+                    loading="lazy"
+                >
+            {% else %}
+                <div class="no-image">Нет изображения</div>
+            {% endif %}
+        </div>
+        <div class="tile-header">
+            <h3 class="tile-title">{{ col.name }}</h3>
+        </div>
+    </div>
+</a>

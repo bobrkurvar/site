@@ -1,0 +1,20 @@
+<a href="/catalog/products/{{ tile.article }}" class="tile-card-link">
+    <div class="tile-card">
+        <div class="tile-image-container">
+            {% if tile.images and tile.image_url %}
+                <img
+                    src="{{ tile.image_url }}"
+                    data-fallback="{{ tile.fallback_url }}"
+                    alt="{{ tile.name }}"
+                    class="tile-image"
+                    loading="lazy"
+                >
+            {% else %}
+                <div class="no-image">Нет изображения</div>
+            {% endif %}
+        </div>
+        <div class="tile-header">
+            <h3 class="tile-title">{{ tile.present }}</h3>
+        </div>
+    </div>
+</a>

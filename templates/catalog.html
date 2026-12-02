@@ -68,26 +68,7 @@
             {% if active_tab != "collections" %}
                 <div class="tile-grid">
                     {% for tile in tiles %}
-                    <a href="/catalog/products/{{ tile.article }}" class="tile-card-link">
-                        <div class="tile-card">
-                            <div class="tile-image-container">
-                                {% if tile.image_url %}
-                                    <img
-                                        src="{{ tile.image_url }}"
-                                        data-fallback="{{ tile.fallback_url }}"
-                                        alt="{{ tile.name }}"
-                                        class="tile-image"
-                                        loading="lazy"
-                                    >
-                                {% else %}
-                                    <div class="no-image">Нет изображения</div>
-                                {% endif %}
-                            </div>
-                            <div class="tile-header">
-                                <h3 class="tile-title">{{ tile.present }}</h3>
-                            </div>
-                        </div>
-                    </a>
+                        {% include "partials/tile_card.html" %}
                     {% endfor %}
 
                     {% if not tiles %}
@@ -100,26 +81,7 @@
             {% else %}
                 <div class="collection-grid">
                     {% for col in collections %}
-                        <a href="/catalog/{{ category_path }}/{{ col.slug }}/{{ col.id }}" class="collection-item-link">
-                        <div class="collection-item">
-                            <div class="tile-image-container">
-                                {% if col.image_url %}
-                                    <img
-                                        src="{{ col.image_url }}"
-                                        data-fallback="{{ col.fallback_url }}"
-                                        alt="{{ col.name }}"
-                                        class="tile-image"
-                                        loading="lazy"
-                                    >
-                                {% else %}
-                                    <div class="no-image">Нет изображения</div>
-                                {% endif %}
-                            </div>
-                            <div class="tile-header">
-                                <h3 class="tile-title">{{ col.name }}</h3>
-                            </div>
-                        </div>
-                    </a>
+                        {% include "partials/collection_card.html" %}
                     {% endfor %}
                 </div>
             {% endif %}

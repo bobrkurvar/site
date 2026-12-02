@@ -5,6 +5,7 @@ const IDLE_TIMEOUT_MS = 30_000;
 
 const search = document.querySelector(".catalog-search");
 const input = search.querySelector(".catalog-search-input");
+const submit = search.querySelector(".catalog-search-submit");
 const panel = search.querySelector(".catalog-search-suggestions");
 const results = search.querySelector(".catalog-search-results");
 const status = search.querySelector(".catalog-search-status");
@@ -164,6 +165,7 @@ function handleInput() {
     dismissSuggestions();
 
     const query = input.value.trim();
+    submit.hidden = !query;
     if (!query) {
         closeConnection();
         return;
@@ -187,6 +189,9 @@ function handleInput() {
 }
 
 input.addEventListener("input", handleInput);
+window.addEventListener("pageshow", () => {
+    submit.hidden = !input.value.trim();
+});
 document.addEventListener("click", (event) => {
     if (!search.contains(event.target)) dismissSuggestions();
 });

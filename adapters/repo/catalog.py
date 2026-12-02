@@ -1,6 +1,6 @@
 from sqlalchemy import text
 
-from services.read_models import CatalogFiltersDTO, FilterColorDTO, FilterSizeDTO
+from services.dto import CatalogFiltersDTO, FilterColorDTO, FilterSizeDTO
 
 
 class CatalogQueryService:
